@@ -2,6 +2,7 @@ package com.fast.ich.service.impl;
 
 import java.util.List;
 import com.fast.system.general.utils.DateUtils;
+import com.fast.system.general.utils.uuid.IdUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.fast.ich.mapper.HeritageMapper;
@@ -61,6 +62,8 @@ public class HeritageServiceImpl implements IHeritageService
     public int insertHeritage(Heritage heritage)
     {
         heritage.setCreateTime(DateUtils.getNowDate());
+        //生成一个UUID并插入至非遗项目对象中
+        heritage.setHeritageId(IdUtils.fastSimpleUUID());
         return heritageMapper.insertHeritage(heritage);
     }
 
