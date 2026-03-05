@@ -5,7 +5,7 @@
             <div class="header">
                 <div class="header-left">
                     <img src="@/assets/logo/logo.png" alt="">
-                    <div class="titles" @click="router.push('/index/home')">前台用户端</div>
+                    <div class="titles" @click="router.push('/index/home')">非物质文化遗产系统</div>
                 </div>
                 <div class="header-center">
                     <div class="front-header-nav">
