@@ -1,6 +1,8 @@
 package com.fast.ich.mapper;
 
 import java.util.List;
+
+import com.fast.ich.domain.vo.PieVO;
 import org.apache.ibatis.annotations.Mapper;
 import com.fast.ich.domain.Heritage;
 
@@ -8,7 +10,7 @@ import com.fast.ich.domain.Heritage;
  * 非遗项目Mapper接口
  *
  * @author fast
- * @date 2026-03-05
+ * @date 2025-11-03
  */
 @Mapper
 public interface HeritageMapper
@@ -66,4 +68,10 @@ public interface HeritageMapper
      * @return
      */
     List<String> selectOnlyCategories();
+
+    /**
+     * 查询每种项目分类各有多少个
+     * @return
+     */
+    List<PieVO> selectCategoryChart();
 }

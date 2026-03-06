@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 
 // 查询非遗项目列表
-export function (query) {
+export function listHeritage(query) {
   return request({
     url: '/ich/heritage/list',
     method: 'get',
@@ -43,8 +43,8 @@ export function delHeritage(heritageId) {
   })
 }
 
-//  提取唯一分类字段并返回给前端
-export function selectOnlyCategories(heritageId) {
+// 提取唯一分类字段并返回给前端
+export function selectOnlyCategories() {
   return request({
     url: '/ich/heritage/selectOnlyCategories',
     method: 'get'

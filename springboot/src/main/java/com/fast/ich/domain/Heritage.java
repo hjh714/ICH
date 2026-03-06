@@ -8,7 +8,7 @@ import lombok.*;
  * 非遗项目对象 heritage
  *
  * @author fast
- * @date 2026-03-05
+ * @date 2025-11-03
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

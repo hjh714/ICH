@@ -57,6 +57,48 @@ export const constantRoutes = [
             component: () => import('@/views/HomePage/heritage'),
             hidden: true,
           },
+          {
+            path: 'heritageDetail/:id',
+            component: () => import('@/views/HomePage/heritageDetail'),
+            hidden: true,
+          },
+          {
+            path: 'news',
+            component: () => import('@/views/HomePage/news'),
+            hidden: true,
+          },
+          {
+            path: 'newsDetail/:id',
+            component: () => import('@/views/HomePage/newsDetail'),
+            hidden: true,
+          },
+          {
+            path: 'eventDetail/:id',
+            component: () => import('@/views/HomePage/eventDetail'),
+            hidden: true,
+          },
+          {
+            path: 'projects',
+            component: () => import('@/views/HomePage/projects'),
+            hidden: true,
+          },
+          {
+            path: 'master',
+            component: () => import('@/views/HomePage/master'),
+            hidden: true,
+          },
+          {
+            path: 'masterDetail/:id',
+            component: () => import('@/views/HomePage/masterDetail'),
+            hidden: true,
+          },
+          {
+            path: 'about',
+            component: () => import('@/views/HomePage/about'),
+            hidden: true,
+          },
+        ],
+        hidden: true
       }
     ]
   },

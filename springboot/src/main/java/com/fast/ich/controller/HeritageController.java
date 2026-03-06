@@ -27,7 +27,7 @@ import com.fast.system.general.core.page.TableDataInfo;
  * 非遗项目Controller
  *
  * @author fast
- * @date 2026-03-05
+ * @date 2025-11-03
  */
 @RestController
 @RequestMapping("/ich/heritage")
@@ -108,6 +108,7 @@ public class HeritageController extends BaseController {
     public AjaxResult remove(@PathVariable String[] heritageIds) {
         return toAjax(heritageService.deleteHeritageByHeritageIds(heritageIds));
     }
+
     /**
      * 提取唯一分类字段并返回给前端
      */

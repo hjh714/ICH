@@ -1,5 +1,5 @@
 <template>
-    <!-- 页面容器 -->
+  <!-- 页面容器 -->
     <div class="heritage-page">
         <!-- 内容区域容器 -->
         <div class="section-container">
@@ -15,11 +15,11 @@
                     </el-button>
                     <!-- 动态生成分类按钮 -->
                     <el-button
-                        v-for="category in onlyCategories"
-                        :key="category"
-                        class="category-btn"
-                        @click="setActiveCategory(category)"
-                        :class="{ 'active': activeCategory === category }"
+                            v-for="category in onlyCategories"
+                            :key="category"
+                            class="category-btn"
+                            @click="setActiveCategory(category)"
+                            :class="{ 'active': activeCategory === category }"
                     >
                         {{ category }}
                     </el-button>
@@ -31,7 +31,7 @@
                 <div v-for="item in heritageList"
                      :key="item.heritageId"
                      class="heritage-card"
-                     @click=""
+                     @click="goToDetail(item.heritageId)"
                 >
                     <!-- 卡片图片区域 -->
                     <div class="card-image">
@@ -62,13 +62,13 @@
 
             <!-- 分页组件 -->
             <pagination
-                style="display: flex; justify-content: center"
-                v-show="total>0"
-                :total="total"
-                v-model:page="query.pageNum"
-                v-model:limit="query.pageSize"
-                @pagination="getList"
-                :pageSizes="[6,12,24,48]"
+                    style="display: flex; justify-content: center"
+                    v-show="total>0"
+                    :total="total"
+                    v-model:page="query.pageNum"
+                    v-model:limit="query.pageSize"
+                    @pagination="getList"
+                    :pageSizes="[6,12,24,48]"
             />
         </div>
     </div>
@@ -78,6 +78,7 @@
 import {onMounted, ref} from "vue";
 import {listHeritage, selectOnlyCategories} from "@/api/ich/heritage.js";
 import {LocationFilled} from "@element-plus/icons-vue";
+import {useRouter} from "vue-router";
 
 //当前激活的类别
 const activeCategory = ref('')
@@ -127,6 +128,14 @@ const getList = () => {
         heritageList.value = res.rows
         total.value = res.total
     })
+}
+
+//路由实例
+const router = useRouter()
+
+//查看非遗项目详情
+const goToDetail = (heritageId) => {
+    router.push('/index/heritageDetail/' + heritageId)
 }
 
 //组件挂载后执行

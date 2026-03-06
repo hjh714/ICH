@@ -22,6 +22,30 @@
                                 </el-icon>
                                 非遗展示
                             </el-menu-item>
+                            <el-menu-item index="/index/news">
+                                <el-icon>
+                                    <Document />
+                                </el-icon>
+                                新闻资讯
+                            </el-menu-item>
+                            <el-menu-item index="/index/projects">
+                                <el-icon>
+                                    <FolderAdd/>
+                                </el-icon>
+                                项目申报
+                            </el-menu-item>
+                            <el-menu-item index="/index/master">
+                                <el-icon>
+                                    <User/>
+                                </el-icon>
+                                传承人
+                            </el-menu-item>
+                            <el-menu-item index="/index/about">
+                                <el-icon>
+                                    <InfoFilled/>
+                                </el-icon>
+                                关于我们
+                            </el-menu-item>
                             <el-menu-item index="/index/profile">
                                 <el-icon>
                                     <UserFilled/>
@@ -72,7 +96,7 @@ import {useRoute, useRouter} from 'vue-router'
 import {getUser} from "@/api/system/user"
 import useUserStore from "@/store/modules/user.js";
 import {ElMessageBox} from "element-plus";
-import {Collection, HomeFilled, UserFilled} from "@element-plus/icons-vue";
+import {Collection, Document, FolderAdd, HomeFilled, InfoFilled, User, UserFilled} from "@element-plus/icons-vue";
 
 const userStore = useUserStore()
 const route = useRoute()

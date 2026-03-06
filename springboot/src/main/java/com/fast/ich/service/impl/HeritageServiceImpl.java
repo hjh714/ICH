@@ -1,6 +1,8 @@
 package com.fast.ich.service.impl;
 
 import java.util.List;
+
+import com.fast.ich.domain.vo.PieVO;
 import com.fast.system.general.utils.DateUtils;
 import com.fast.system.general.utils.uuid.IdUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,11 +19,10 @@ import org.springframework.util.CollectionUtils;
  * 非遗项目Service业务层处理
  *
  * @author fast
- * @date 2026-03-05
+ * @date 2025-11-03
  */
 @Service
-public class HeritageServiceImpl implements IHeritageService
-{
+public class HeritageServiceImpl implements IHeritageService {
     @Autowired
     private HeritageMapper heritageMapper;
 
@@ -35,8 +36,7 @@ public class HeritageServiceImpl implements IHeritageService
      * @return 非遗项目
      */
     @Override
-    public Heritage selectHeritageByHeritageId(String heritageId)
-    {
+    public Heritage selectHeritageByHeritageId(String heritageId) {
         return heritageMapper.selectHeritageByHeritageId(heritageId);
     }
 
@@ -47,8 +47,7 @@ public class HeritageServiceImpl implements IHeritageService
      * @return 非遗项目
      */
     @Override
-    public List<Heritage> selectHeritageList(Heritage heritage)
-    {
+    public List<Heritage> selectHeritageList(Heritage heritage) {
         return heritageMapper.selectHeritageList(heritage);
     }
 
@@ -59,8 +58,7 @@ public class HeritageServiceImpl implements IHeritageService
      * @return 结果
      */
     @Override
-    public int insertHeritage(Heritage heritage)
-    {
+    public int insertHeritage(Heritage heritage) {
         heritage.setCreateTime(DateUtils.getNowDate());
         //生成一个UUID并插入至非遗项目对象中
         heritage.setHeritageId(IdUtils.fastSimpleUUID());
@@ -74,8 +72,7 @@ public class HeritageServiceImpl implements IHeritageService
      * @return 结果
      */
     @Override
-    public int batchInsertHeritage(List<Heritage> heritages)
-    {
+    public int batchInsertHeritage(List<Heritage> heritages) {
         SqlSession sqlSession = sqlSessionFactory.openSession(ExecutorType.BATCH, false);
         int count = 0;
         if (!CollectionUtils.isEmpty(heritages)) {
@@ -83,18 +80,18 @@ public class HeritageServiceImpl implements IHeritageService
                 for (int i = 0; i < heritages.size(); i++) {
                     int row = heritageMapper.insertHeritage(heritages.get(i));
                     // 防止内存溢出，每100次提交一次,并清除缓存
-                    boolean bool = (i >0 && i%100 == 0) || i == heritages.size() - 1;
-                    if (bool){
+                    boolean bool = (i > 0 && i % 100 == 0) || i == heritages.size() - 1;
+                    if (bool) {
                         sqlSession.commit();
                         sqlSession.clearCache();
                     }
                     count = i + 1;
                 }
-            }catch (Exception e){
+            } catch (Exception e) {
                 e.printStackTrace();
                 // 没有提交的数据可以回滚
                 sqlSession.rollback();
-            }finally {
+            } finally {
                 sqlSession.close();
                 return count;
             }
@@ -109,8 +106,7 @@ public class HeritageServiceImpl implements IHeritageService
      * @return 结果
      */
     @Override
-    public int updateHeritage(Heritage heritage)
-    {
+    public int updateHeritage(Heritage heritage) {
         return heritageMapper.updateHeritage(heritage);
     }
 
@@ -121,8 +117,7 @@ public class HeritageServiceImpl implements IHeritageService
      * @return 结果
      */
     @Override
-    public int deleteHeritageByHeritageIds(String[] heritageIds)
-    {
+    public int deleteHeritageByHeritageIds(String[] heritageIds) {
         return heritageMapper.deleteHeritageByHeritageIds(heritageIds);
     }
 
@@ -133,8 +128,7 @@ public class HeritageServiceImpl implements IHeritageService
      * @return 结果
      */
     @Override
-    public int deleteHeritageByHeritageId(String heritageId)
-    {
+    public int deleteHeritageByHeritageId(String heritageId) {
         return heritageMapper.deleteHeritageByHeritageId(heritageId);
     }
 
@@ -145,5 +139,14 @@ public class HeritageServiceImpl implements IHeritageService
     @Override
     public List<String> selectOnlyCategories() {
         return heritageMapper.selectOnlyCategories();
+    }
+
+    /**
+     * 查询每种项目分类各有多少个
+     * @return
+     */
+    @Override
+    public List<PieVO> selectCategoryChart() {
+        return heritageMapper.selectCategoryChart();
     }
 }
