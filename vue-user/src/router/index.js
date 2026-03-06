@@ -52,8 +52,11 @@ export const constantRoutes = [
             component: () => import('@/views/HomePage/home'),
             hidden: true,
           },
-        ],
-        hidden: true
+          {
+            path: 'heritage',
+            component: () => import('@/views/HomePage/heritage'),
+            hidden: true,
+          },
       }
     ]
   },

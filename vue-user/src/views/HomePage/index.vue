@@ -16,6 +16,12 @@
                                 </el-icon>
                                 首页
                             </el-menu-item>
+                            <el-menu-item index="/index/heritage">
+                                <el-icon>
+                                    <Collection/>
+                                </el-icon>
+                                非遗展示
+                            </el-menu-item>
                             <el-menu-item index="/index/profile">
                                 <el-icon>
                                     <UserFilled/>
@@ -66,6 +72,7 @@ import {useRoute, useRouter} from 'vue-router'
 import {getUser} from "@/api/system/user"
 import useUserStore from "@/store/modules/user.js";
 import {ElMessageBox} from "element-plus";
+import {Collection, HomeFilled, UserFilled} from "@element-plus/icons-vue";
 
 const userStore = useUserStore()
 const route = useRoute()

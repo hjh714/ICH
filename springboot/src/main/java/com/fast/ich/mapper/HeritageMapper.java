@@ -60,4 +60,10 @@ public interface HeritageMapper
      * @return 结果
      */
     public int deleteHeritageByHeritageIds(String[] heritageIds);
+
+    /**
+     * 提取唯一分类字段并返回给前端
+     * @return
+     */
+    List<String> selectOnlyCategories();
 }

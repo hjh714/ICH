@@ -137,4 +137,13 @@ public class HeritageServiceImpl implements IHeritageService
     {
         return heritageMapper.deleteHeritageByHeritageId(heritageId);
     }
+
+    /**
+     * 提取唯一分类字段并返回给前端
+     * @return
+     */
+    @Override
+    public List<String> selectOnlyCategories() {
+        return heritageMapper.selectOnlyCategories();
+    }
 }

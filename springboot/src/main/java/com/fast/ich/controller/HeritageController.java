@@ -108,4 +108,12 @@ public class HeritageController extends BaseController {
     public AjaxResult remove(@PathVariable String[] heritageIds) {
         return toAjax(heritageService.deleteHeritageByHeritageIds(heritageIds));
     }
+    /**
+     * 提取唯一分类字段并返回给前端
+     */
+    @GetMapping("/selectOnlyCategories")
+    public AjaxResult selectOnlyCategories() {
+        List<String> categories = heritageService.selectOnlyCategories();
+        return AjaxResult.success(categories);
+    }
 }
